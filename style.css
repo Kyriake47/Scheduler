@@ -1,0 +1,451 @@
+:root
+{
+	--background: #333;
+    --clr-text-color: #000;
+    --clr-white: #ffff;
+    --clr-purple: #7675ff;
+    --clr-purple-hover: #6b6aea;
+	--radius: 8px;
+}
+
+body
+{
+	background-color: var(--background);
+}
+
+*,
+*::before,
+*:after
+{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+p, ul
+{
+	margin: 0px;
+	padding: 0;
+}
+
+ul
+{
+	list-style: none;
+}
+
+a
+{
+	text-decoration: none;
+	color: var(--clr-white);
+}
+
+::-webkit-scrollbar 
+{
+	width: 7px;
+}
+
+::-webkit-scrollbar-track 
+{
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb 
+{
+	background-color: var(--clr-purple);
+	border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover 
+{
+	background-color: var(--clr-purple-hover);
+}
+
+.modal-body
+{
+	padding: 30px;
+}
+
+.modal-title
+{
+	margin-bottom: 20px;
+}
+
+.button-close-group
+{
+	width: 100%;
+    position: relative;
+}
+
+.modal-close
+{
+	background-color: transparent;
+    border: none;
+    font-size: 20px;
+    color: #7675ff;
+    position: absolute;
+    right: 0;
+    top: -10px;
+    font-weight: 600;
+}
+
+.form-group
+{
+	display: flex;
+    flex-direction: column;
+	margin: 10px 0px;
+}
+
+.form-group label
+{
+	font-size: 17px;
+    font-weight: 600;
+    line-height: 30px;
+	margin: 5px 0px;
+}
+
+.form-group textarea,
+.form-group input
+{
+	border: none;
+    box-shadow: inset 0px 0px 4px rgb(0 0 0 / 10%);
+    background-color: rgb(0 0 0 / 2%);
+    border-radius: var(--radius);
+    height: 40px;
+    padding: 5px 15px;
+	border: solid 1px transparent;
+}
+
+.form-group textarea
+{
+	height: auto;
+	padding: 7px 15px;
+}
+
+.form-group textarea:focus,
+.form-group input:focus
+{
+	border: solid 1px #7675ff;
+	outline: none;
+}
+
+.form-group button[type="submit"]
+{
+	margin-top: 20px;
+    inline-size: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #7675ff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 10px 60px;
+    color: #ffff;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.button
+{
+	background-color: var(--clr-purple);
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-weight: 600;
+	display: flex;
+	transition: 0.2s;
+}
+
+.button:hover
+{
+	background-color: var(--clr-purple-hover);
+}
+
+.header-container
+{
+    display: flex;
+	align-items: center;
+	height: 75px;
+}
+
+.header-container .logo
+{
+    display: flex;
+    align-items: center;
+    font-size: 30px;
+	color: var(--clr-purple);
+	justify-content: center;
+	width: 25%;
+}
+
+.header-container .logo p
+{
+	margin-left: 20px;
+}
+
+.header-container .menu
+{
+	flex: 1;
+	padding: 0px 32px;
+}
+
+.header-container .menu ul
+{
+	display: flex;
+	gap: 30px;
+	justify-content: flex-end;
+}
+
+.header-container .menu ul li a
+{
+	color: var(--clr-white);
+}
+
+.content
+{
+	display: flex;
+	height: calc(100vh - 75px);
+}
+
+.content .menu
+{
+	width: 25%;
+	padding-top: 20px;
+	height: calc(100vh - 75px);
+	display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.content .menu .button
+{
+	display: block;
+    margin-left: auto;
+    margin-right: auto;
+    inline-size: max-content;
+	margin-bottom: 10px;
+}
+
+.content .menu li
+{
+	display: flex;
+}
+
+.content .daily-tasks
+{
+  flex: 1;
+  background-color: white;
+  border-top-left-radius: var(--radius);
+  border-bottom-left-radius: var(--radius);
+  padding: 20px 20px 10px 20px;
+  margin-bottom: 20px;
+  height: calc(100vh - 75px);
+  overflow: auto;
+}
+
+.days-list-wrapper 
+{
+	position: relative;
+	height: calc(100vh - 450px);
+}
+
+.days-list 
+{
+	color: white;
+	padding: 10px 20px 20px 20px;
+	height: 100%;
+	overflow: auto;
+	position: relative;
+	z-index: 1;
+	margin-right: 5px;
+}
+
+.days-gradient 
+{
+	position: absolute;
+	left: 0;
+	width: 100%;
+	height: 50px;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.days-gradient 
+{
+	bottom: 0;
+	background: linear-gradient(360deg, rgba(51, 51, 51, 1) 0%, rgba(237, 221, 83, 0) 100%);
+}
+
+.days-gradient.top 
+{
+	margin-right: 16px;
+	height: 25px;
+	top: 0;
+	bottom: auto;
+	background: linear-gradient(180deg, rgba(51, 51, 51, 1) 0%, rgba(237, 221, 83, 0) 100%);
+	left: -16px;
+}
+
+.content .days-list li
+{
+	margin: 5px 0px;
+    background-color: #ffffff1f;
+    padding: 5px;
+    border-radius: var(--radius);
+	transition: .2s;
+	box-shadow: inset 0px 0px 4px rgb(0 0 0 / 10%);
+	display: block;
+	text-align: center;
+	cursor: pointer;
+}
+
+.content .days-list li:hover
+{
+    background-color: #ffffff2e;
+}
+
+.daily-tasks h5
+{
+	margin-bottom: 20px;
+}
+
+.status
+{
+	text-align: center;
+    font-weight: 600;
+    border-radius: var(--radius);
+    max-width: 150px;
+	padding: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.status
+{
+	margin-right: 20px;
+	cursor: pointer;
+}
+
+.change-status .form-group button[type="submit"].status-pending,
+.status-pending
+{
+    background-color: #FFC107;
+    color: #000;
+}
+
+.change-status .form-group button[type="submit"].status-in-progress,
+.status-in-progress
+{
+    background-color: #17A2B8;
+    color: #fff;
+}
+
+.change-status .form-group button[type="submit"].status-completed,
+.status-completed
+{
+    background-color: #28A745;
+    color: #fff;
+}
+
+.status-unknown
+{
+    background-color: #6C757D;
+    color: #fff;
+}
+
+.change-status .form-group
+{
+	display: flex;
+	flex-direction: row;
+}
+
+.change-status .form-group button[type="submit"]
+{
+	padding: 10px;
+}
+
+.action
+{
+	display: flex;
+	justify-content: center;
+    gap: 15px;
+}
+
+.action .action-button
+{
+	color: var(--background);
+	cursor: pointer;
+}
+
+.chart
+{
+	padding: 20px 0px 10px 0px;
+}
+
+.computer 
+{
+	display: block;
+}
+
+@media (max-width: 769px) {
+	.header-container 
+	{
+		flex-direction: column;
+		font-size: 23px;
+		height: auto;
+		padding: 20px 0px;
+	}
+
+	.header-container .logo 
+	{
+		font-size: 36px;
+		width: 100%;
+		margin-bottom: 20px;
+	}
+
+	.content 
+	{
+		flex-direction: column;
+	}
+
+	.content .menu 
+	{
+		height: auto;
+		width: 100%;
+		padding-top: 10px;
+	}
+
+	.header-container .menu 
+	{
+		font-size: 21px;
+	}
+
+	.content .menu .button
+	{
+		font-size: 19px;
+		padding: 12px 33px;
+	}
+
+	.days-list-wrapper 
+	{
+		height: auto;
+		font-size: 20px;
+		margin-top: 20px;
+	}
+
+	.chart 
+	{
+		display: none;
+	}
+
+	.computer 
+	{
+		display: none;
+	}
+
+	.status 
+	{
+		margin-right: 0px;
+	}
+}
+
+
+
