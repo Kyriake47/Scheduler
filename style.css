@@ -380,11 +380,6 @@ a
 	padding: 20px 0px 10px 0px;
 }
 
-.computer 
-{
-	display: block;
-}
-
 @media (max-width: 769px) {
 	.header-container 
 	{
